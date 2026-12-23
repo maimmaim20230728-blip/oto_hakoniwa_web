@@ -55,9 +55,11 @@
   #controls{padding:8px 10px 12px; background:var(--panel); border-top:1px solid #22303f;
     flex:4; min-height:0; overflow-y:auto;}
   .row{display:flex; gap:4px; align-items:center; margin:6px 0; flex-wrap:wrap;}
-  .row .lbl{font-size:11px; color:#9fb4c6; width:52px; flex:0 0 52px;}
+  /* 見出しは ふだん52px。長い語の言語では 語が切れないように その幅まで広げる(320px・12言語) */
+  .row .lbl{font-size:11px; color:#9fb4c6; width:min-content; min-width:52px; flex:0 0 auto; word-break:keep-all;}
   .seg{display:flex; gap:4px; flex:1; flex-wrap:wrap;}
-  button.chip{flex:1; min-width:52px; background:#1f2c3b; color:var(--shiro); border:1px solid #2b3b4d;
+  /* ボタンは 中の いちばん長い語より せまくしない(入りきらなければ 次の段へ)。日本語・中国語・韓国語も 語の途中で切らない */
+  button.chip{flex:1 1 52px; min-width:min-content; word-break:keep-all; background:#1f2c3b; color:var(--shiro); border:1px solid #2b3b4d;
     border-radius:20px; padding:9px 6px; font-size:12px; font-weight:600;}
   button.chip.on{background:var(--mizu); color:#03222e; border-color:var(--mizu);}
   button.chip.g.on{background:var(--midori); color:#04140a; border-color:var(--midori);}
@@ -69,13 +71,22 @@
   #undoBar button{pointer-events:auto; min-height:44px; padding:0 22px; border-radius:22px; background:var(--midori); color:#04140a;
     border:0; font-size:14px; font-weight:800; box-shadow:0 2px 10px rgba(0,0,0,.45);}
   #slotInfo{font-size:11px; color:#9fb4c6; min-width:0; flex:1; text-align:left; unicode-bidi:plaintext;}
+  #slotMsg{font-size:12px; font-weight:700; color:var(--midori); max-width:100%;}
+  #slotMsg.ng{color:#ffd98a;}
+  /* 保存の枠: 盤面の小さな絵(保存してある盤面データから描く・画像は保存しない) */
+  #slotSeg .chip{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:44px; }
+  #slotSeg svg{ display:block; max-width:100%; }
+  /* 「止める時間」と「ほかのアプリに切り替えたら音を止める」 */
+  #sleepSeg .chip, #stopHiddenBtn{ min-height:44px; }
+  #sleepLeft{ flex:1; font-size:11px; color:#9fb4c6; text-align:start; unicode-bidi:plaintext; }
+  #stopHiddenBtn{ word-break:normal; }   /* 文なので ふつうに折り返す */
   /* セクション間の区切り線（文字と同じ色・太さ）*/
   #playPanel > .row, #playPanel > .hint,
   #editPanel > .row, #editPanel > .hint{ border-top:1px solid #9fb4c6; padding-top:7px; }
   /* 環境音9個を等幅5個/行＝2行(5+4)に収める。せせらぎも1行に収まり下段へ */
-  #ambSeg .chip{ flex:1 1 calc(20% - 3.2px); min-width:0; padding-left:2px; padding-right:2px; }
+  #ambSeg .chip{ flex:1 1 calc(20% - 3.2px); min-width:min-content; padding-left:2px; padding-right:2px; }
   /* 音階13個も等幅5個/行に整列。小さめフォントで長い名前も1行に収める */
-  #scaleSeg .chip{ flex:1 1 calc(20% - 3.2px); min-width:0; padding-left:2px; padding-right:2px; font-size:11px; letter-spacing:-0.02em; }
+  #scaleSeg .chip{ flex:1 1 calc(20% - 3.2px); min-width:min-content; padding-left:2px; padding-right:2px; font-size:11px; letter-spacing:-0.02em; }
   /* 言語切替(設定パネル先頭)。i18n.js が #otoLangSelect を data-oto-langhost に生成 */
   #langHost{ flex:1; display:flex; }
   #otoLangSelect{ flex:1; min-width:0; background:#1f2c3b; color:var(--shiro); border:1px solid #2b3b4d;
@@ -132,13 +143,13 @@
     </div>
   </div>
   <div id="controls">
-    <div class="row" style="flex-wrap:nowrap">
-      <span class="lbl" data-i18n="mode" style="width:38px; flex:0 0 38px">モード</span>
-      <div class="seg" id="modeSeg" style="flex:2 1 0; min-width:0; flex-wrap:nowrap">
-        <button class="chip on" data-mode="play" data-i18n="play" style="min-width:0; padding-left:3px; padding-right:3px">遊ぶ</button>
-        <button class="chip" data-mode="edit" data-i18n="edit" style="min-width:0; padding-left:3px; padding-right:3px">つくる</button>
+    <div class="row">
+      <span class="lbl" data-i18n="mode" style="min-width:38px">モード</span>
+      <div class="seg" id="modeSeg" style="flex:2 1 0; flex-wrap:nowrap">
+        <button class="chip on" data-mode="play" data-i18n="play" style="padding-left:3px; padding-right:3px">遊ぶ</button>
+        <button class="chip" data-mode="edit" data-i18n="edit" style="padding-left:3px; padding-right:3px">つくる</button>
       </div>
-      <button class="chip g" id="backTitleBtn" data-i18n="backTitle" style="flex:1 1 0; min-width:0; padding-left:3px; padding-right:3px">タイトルに戻る</button>
+      <button class="chip g" id="backTitleBtn" data-i18n="backTitle" style="flex:1 1 0; padding-left:3px; padding-right:3px">タイトルに戻る</button>
     </div>
 
     <div id="playPanel">
@@ -194,10 +205,29 @@
           <button class="chip g" data-amb="kawa" data-i18n="a_stream">せせらぎ</button>
         </div>
       </div>
+      <div class="row" style="border-top:0; padding-top:0">
+        <span class="lbl" data-i18n="sl_label">止める時間</span>
+        <div class="seg" id="sleepSeg">
+          <button type="button" class="chip g on" data-min="0" aria-pressed="true" data-i18n="sl_none">なし</button>
+          <button type="button" class="chip g" data-min="15" aria-pressed="false" data-i18n="sl15">15分</button>
+          <button type="button" class="chip g" data-min="30" aria-pressed="false" data-i18n="sl30">30分</button>
+          <button type="button" class="chip g" data-min="60" aria-pressed="false" data-i18n="sl60">60分</button>
+        </div>
+      </div>
+      <div class="row" id="sleepLeftRow" style="display:none; border-top:0; padding-top:0">
+        <span class="lbl"></span>
+        <span id="sleepLeft"></span>
+      </div>
+      <div class="row" style="border-top:0; padding-top:0">
+        <span class="lbl"></span>
+        <div class="seg">
+          <button type="button" class="chip g" id="stopHiddenBtn" aria-pressed="false" data-i18n="stop_hidden" style="flex:1 1 100%">ほかのアプリに切り替えたら音を止める</button>
+        </div>
+      </div>
       <div class="row">
         <span class="lbl" data-i18n="auto">自動</span>
         <button class="chip g" id="loopBtn" data-i18n="dropBtn" style="flex:0 0 64px">降らす</button>
-        <span class="lbl" data-i18n="speed" style="width:24px;flex:0 0 24px">速さ</span>
+        <span class="lbl" data-i18n="speed" style="min-width:24px">速さ</span>
         <input id="bpm" type="range" min="10" max="150" value="70">
         <span class="val" id="bpmVal">70</span>
       </div>
@@ -293,6 +323,7 @@
       <div class="row" style="padding-top:0; border-top:0">
         <span class="lbl"></span>
         <span id="slotInfo" aria-live="polite"></span>
+        <span id="slotMsg" role="status" aria-live="polite"></span>
       </div>
       <div class="row">
         <span class="lbl"></span>
@@ -325,6 +356,7 @@
   function L(k){ return (window.OtoI18n && OtoI18n.t) ? OtoI18n.t(k) : k; }
   // ---------- 状態 ----------
   var ctx=null, master=null, revGain=null, dryGain=null, noiseBuffer=null;
+  var sleepGain=null, pauseGain=null;   // 聞こえる音の出口だけを絞る(録音は master から分けるので変わらない)
   var started=false;
   var material="glass", scaleName="major", bpm=70, volume=0.5;
   var loopOn=false;
@@ -1136,10 +1168,74 @@
 
   var AMB={ rain:setRain, furin:setFurin, reverb:setReverb, kawa:setKawa, nami:setNami, mushi:setMushi, tori:setTori, takibi:setTakibi, kaeru:setKaeru };
 
+  // ---------- 止める時間(環境音を流したまま眠っても、朝まで鳴り続けない) ----------
+  // 🔴画面が消えると JS のタイマーは遅れるので、音量の下げ方は AudioContext の時刻で 前もって予定を入れておく。
+  //   時間になったら JS 側は あとから片づける(環境音の点灯を消す・自動で降らすを止める)
+  var SLEEP_FADE=20, sleepMin=0, sleepEnd=0, sleepTick=null, sleepDone=false;
+  function armSleep(){
+    if(!ctx) return;
+    var now=ctx.currentTime, g=sleepGain.gain, cur=g.value;
+    g.cancelScheduledValues(now); g.setValueAtTime(cur, now);
+    g.linearRampToValueAtTime(1, now+0.3);
+    if(!sleepMin){ sleepEnd=0; return; }
+    sleepEnd=now+sleepMin*60;
+    g.setValueAtTime(1, Math.max(now+0.3, sleepEnd-SLEEP_FADE));
+    g.linearRampToValueAtTime(0, sleepEnd);
+  }
+  function fmtLeft(sec){ var m=Math.floor(sec/60), x=sec%60; return m+":"+(x<10?"0":"")+x; }
+  function showSleep(){
+    var bs=document.querySelectorAll('#sleepSeg button');
+    for(var i=0;i<bs.length;i++){ var on=parseFloat(bs[i].getAttribute('data-min'))===sleepMin; bs[i].classList.toggle('on', on); bs[i].setAttribute('aria-pressed', on?'true':'false'); }
+    var el=document.getElementById('sleepLeft'), row=document.getElementById('sleepLeftRow'); if(!el||!row) return;
+    var txt="";
+    if(sleepMin){ var rem=(ctx && sleepEnd) ? Math.max(0, Math.ceil(sleepEnd-ctx.currentTime)) : Math.round(sleepMin*60); txt=String(L('recLeft')).replace('{t}', fmtLeft(rem)); }
+    else if(sleepDone){ txt=L('sl_done'); }
+    el.setAttribute('aria-live', sleepDone?'polite':'off');   // 残り時間の数え下ろしは読み上げない
+    el.textContent=txt; row.style.display=txt?"":"none";
+  }
+  function stopSleepTick(){ if(sleepTick){ clearInterval(sleepTick); sleepTick=null; } }
+  function startSleepTick(){ stopSleepTick(); if(sleepMin && ctx) sleepTick=setInterval(function(){ checkSleep(); showSleep(); }, 1000); }
+  function checkSleep(){ if(ctx && sleepEnd && ctx.currentTime>=sleepEnd) finishSleep(); }
+  function setSleep(min){ sleepMin=min; sleepDone=false; armSleep(); startSleepTick(); showSleep(); }
+  /* 環境音(響きは音の効果なので残す)・自動で降らす・落ちている球を止める */
+  function stopAllSound(){
+    var bs=document.querySelectorAll('#ambSeg button');
+    for(var i=0;i<bs.length;i++){ var k=bs[i].getAttribute('data-amb'); if(k!=='reverb' && bs[i].classList.contains('on')){ bs[i].classList.remove('on'); if(ctx && AMB[k]) AMB[k](false); } }
+    if(loopOn){ loopOn=false; var lb=document.getElementById('loopBtn'); if(lb) lb.classList.remove('on'); scheduleLoop(); }
+    balls=[];
+  }
+  /* 止めたあとの余韻を聞かせないように、出口を閉じてから 3秒後に開け直す(開け直しは予定に入れるので JS が止まっていても戻る) */
+  function muteTail(node){
+    if(!ctx || !node) return;
+    var now=ctx.currentTime, g=node.gain;
+    g.cancelScheduledValues(now); g.setValueAtTime(0, now); g.setValueAtTime(1, now+3);
+  }
+  /* 3秒たたないうちに 自分で音を出そうとしたら、すぐ開ける */
+  function wakeSound(){
+    if(!ctx) return;
+    if(sleepDone){ sleepDone=false; showSleep(); }   // 自分で音を出し直したら、前の「音を止めました」は消す
+    checkSleep();
+    var now=ctx.currentTime;
+    if(!sleepEnd && sleepGain){ sleepGain.gain.cancelScheduledValues(now); sleepGain.gain.setValueAtTime(1, now); }
+    if(pauseGain){ pauseGain.gain.cancelScheduledValues(now); pauseGain.gain.setValueAtTime(1, now); }
+  }
+  function finishSleep(){
+    sleepEnd=0; sleepMin=0; sleepDone=true; stopSleepTick();
+    stopAllSound(); muteTail(sleepGain); showSleep();
+  }
+
+  // ---------- ほかのアプリに切り替えたら 音を止める(初めは切=今までどおり流れ続ける) ----------
+  var HIDE_KEY='oto_stop_hidden', stopHidden=false;
+  function loadStopHidden(){ try{ return localStorage.getItem(HIDE_KEY)==="1"; }catch(e){ return false; } }
+  function showStopHidden(){ var b=document.getElementById('stopHiddenBtn'); if(!b) return; b.classList.toggle('on', stopHidden); b.setAttribute('aria-pressed', stopHidden?'true':'false'); }
+  function setStopHidden(on){ stopHidden=!!on; try{ localStorage.setItem(HIDE_KEY, stopHidden?"1":"0"); }catch(e){} showStopHidden(); }
+  function onHidden(){ if(!stopHidden || !started) return; stopAllSound(); muteTail(pauseGain); }
+
   // ---------- オーディオ初期化 ----------
   function initAudio(){
     var AC=window.AudioContext||window.webkitAudioContext; ctx=new AC();
-    master=ctx.createGain(); master.gain.value=volume; master.connect(ctx.destination);
+    master=ctx.createGain(); master.gain.value=volume;
+    sleepGain=ctx.createGain(); pauseGain=ctx.createGain(); master.connect(sleepGain); sleepGain.connect(pauseGain); pauseGain.connect(ctx.destination);
     if(window.OtoRec) OtoRec.attach(ctx, master);   // 録音用にmasterを分岐(音声には無影響)
     dryGain=ctx.createGain(); dryGain.gain.value=1.0; dryGain.connect(master);
     var nlen=Math.floor(ctx.sampleRate*0.2);
@@ -1185,6 +1281,7 @@
       // はじめる前に点灯させた環境音・響きは、音の準備ができた今ここで鳴らし直す(点灯だけで無音になるのを防ぐ)
       var ons=document.querySelectorAll("#ambSeg button.on");
       for(var i=0;i<ons.length;i++){ var k=ons[i].getAttribute("data-amb"); if(AMB[k]){ try{ AMB[k](true); }catch(e){} } }
+      if(sleepMin){ armSleep(); startSleepTick(); showSleep(); }   // はじめる前に選んだ「止める時間」は ここから数える
     }
     resumeAudio();                                                   // 電話・ロックのあと止まったままの音を、はじめるでも動かし直す
     document.getElementById("startOverlay").style.display="none";   // 起動後もはじめる=常にオーバーレイを閉じる
@@ -1378,14 +1475,58 @@
   function b64(o){ try{ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }catch(e){ return ''; } }
   function unb64(s){ try{ return JSON.parse(decodeURIComponent(escape(atob((s||'').trim())))); }catch(e){ return null; } }
   function loadSlots(){ try{ var a=JSON.parse(localStorage.getItem(SLOT_KEY)); if(a instanceof Array){ a.length=SLOT_N; return a; } }catch(e){} var z=[]; for(var i=0;i<SLOT_N;i++) z.push(null); return z; }
-  function saveSlots(a){ try{ localStorage.setItem(SLOT_KEY, JSON.stringify(a)); return true; }catch(e){ return false; } }   // 保存できたら true
+  /* 🔴保存の元の文字が こわれて読めないとき(全部 空きに見える)は、上から書く前に 別の名前で 1つだけ残す。残せなければ 書かない */
+  var BROKEN_KEY='oto_slots_broken';
+  function keepBrokenSlots(){
+    var raw=localStorage.getItem(SLOT_KEY); if(!raw) return;
+    var ok=false; try{ ok=JSON.parse(raw) instanceof Array; }catch(e){}
+    if(!ok && localStorage.getItem(BROKEN_KEY)===null) localStorage.setItem(BROKEN_KEY, raw);
+  }
+  function saveSlots(a){ try{ keepBrokenSlots(); localStorage.setItem(SLOT_KEY, JSON.stringify(a)); return true; }catch(e){ return false; } }   // 保存できたら true
+  /* 保存してある盤面データから 小さな絵を描く(SVG。数値は boardCodeOk で確かめた物だけ使う。画像は保存しない) */
+  function slotBoard(entry){ var o=(entry && entry.c) ? unb64(entry.c) : null; return boardCodeOk(o) ? o : null; }
+  function slotThumb(o){
+    var hh=H||432, out='<svg width="40" height="43" viewBox="0 0 405 '+hh+'" aria-hidden="true" focusable="false"><rect width="405" height="'+hh+'" rx="30" fill="#0e1622"/>';
+    var n=Math.min(o.b.length, 600);
+    for(var i=0;i<n;i++){
+      var a=o.b[i], x=r1(a[1]), y=r1(a[2]*hh);
+      if(a[0]===1){
+        var hc=Math.cos(a[4])*a[3]*0.5, hs=Math.sin(a[4])*a[3]*0.5;
+        out+='<line x1="'+r1(x-hc)+'" y1="'+r1(y-hs)+'" x2="'+r1(x+hc)+'" y2="'+r1(y+hs)+'" stroke="#9fdcf2" stroke-width="'+r1(Math.max(11,a[5]))+'" stroke-linecap="round"/>';
+      } else if(a[0]===2||a[0]===3){
+        var ob={r:Math.max(14,a[3]), rot:a[4], sides:a[5]|0, star:(a[0]===3)}; rebuildPoly(ob);
+        var pts=[]; for(var j=0;j<ob.lpts.length;j+=2) pts.push(r1(x+ob.lpts[j])+','+r1(y+ob.lpts[j+1]));
+        out+='<polygon points="'+pts.join(' ')+'" fill="#ffd98a"/>';
+      } else {
+        out+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+r1(Math.max(12,a[3]))+'" ry="'+r1(Math.max(12,a[4]))+'" fill="#9fdcf2" transform="rotate('+r1(a[5]*180/Math.PI)+' '+x+' '+y+')"/>';
+      }
+    }
+    var sp=(o.sp instanceof Array)?o.sp.slice(0,5):[];
+    for(var k=0;k<sp.length;k++){ var sx=Number(sp[k]); if(!isFinite(sx)) continue; sx=r1(sx); out+='<polygon points="'+(sx-22)+',4 '+(sx+22)+',4 '+sx+',46" fill="#3fbf6f"/>'; }
+    return out+'</svg>';
+  }
+  /* 読み上げ用の言葉(「ペグ30・板10」) */
+  function slotWords(o){
+    var c=[0,0,0,0], i;
+    for(i=0;i<o.b.length;i++) c[o.b[i][0]]++;
+    var names=[L('peg'), L('board'), L('poly'), L('star')], parts=[];
+    for(i=0;i<4;i++) if(c[i]) parts.push(names[i]+" "+c[i]);
+    var sp=(o.sp instanceof Array)?Math.min(o.sp.length,5):0; if(sp) parts.push(L('spout')+" "+sp);
+    if(!parts.length) parts.push(names[0]+" 0");
+    var lg=(window.OtoI18n && OtoI18n.lang) || "ja";
+    return parts.join((lg==="ja"||lg==="zh") ? "、" : (lg==="ar" ? "، " : ", "));
+  }
   function renderSlots(){
     var seg=document.getElementById('slotSeg'); if(!seg) return;
     var a=loadSlots(); seg.innerHTML='';
     for(var i=0;i<SLOT_N;i++){
       var btn=document.createElement('button'); btn.className='chip'+(a[i]?' on':'');
       btn.setAttribute('data-slot', i); btn.style.cssText='flex:1 1 calc(20% - 3.2px); min-width:0; padding:8px 2px; font-size:12px;';
-      btn.textContent=(a[i]?'● ':'')+(i+1);
+      var bo=a[i] ? slotBoard(a[i]) : null, say=[L('sv_save')+' '+(i+1)];
+      if(a[i]){ if(typeof a[i].t==="string" && a[i].t) say.push(a[i].t.slice(0,20)); if(bo) say.push(slotWords(bo)); } else say.push(L('sv_empty'));
+      btn.setAttribute('aria-label', say.join(', '));
+      if(bo) btn.innerHTML=slotThumb(bo)+'<span>● '+(i+1)+'</span>';
+      else btn.textContent=(a[i]?'● ':'')+(i+1);   // 中身が読めない枠も ● のまま(データは消さない)
       seg.appendChild(btn);
     }
   }
@@ -1397,6 +1538,14 @@
     if(i<0){ el.textContent=''; return; }   // i<0 = 消す
     el.textContent=(i+1)+((s && typeof s.t==="string" && s.t) ? "  "+s.t.slice(0,20) : "");
   }
+  // 保存の枠の知らせは 枠のすぐ下に出す(「コード」の欄は ふだん閉じているので、そこに出すと 保存できなかったことに気づけない)
+  function flashSlot(k){
+    var el=document.getElementById('slotMsg'); if(!el) return;
+    var ng=(k==='saveFail' || k==='sv_bad'); el.textContent=L(k); el.className=ng?'ng':'';
+    clearTimeout(el._t); el._t=setTimeout(function(){ el.textContent=''; }, ng?8000:2500);
+    var c=document.getElementById('controls');   // 欄の下に かくれていたら 見える所まで送る
+    if(c && c.getBoundingClientRect && el.getBoundingClientRect){ var d=el.getBoundingClientRect().bottom-c.getBoundingClientRect().bottom; if(d>0) c.scrollTop+=Math.ceil(d)+4; }
+  }
   // 「上書き」: 押したあと 入っている枠を 1回だけ タップすると 今の盤面で上書き(空き枠なら ふつうの保存)。つくるを出る・もう一度押す・戻るで解除
   var slotOvMode=false;
   function setOvMode(on){
@@ -1406,15 +1555,20 @@
   }
   function onSlot(i){
     var a=loadSlots();
-    if(slotDelMode){ if(a[i]){ a[i]=null; saveSlots(a); renderSlots(); showSlotInfo(-1, null); } return; }   // 消した枠の保存日を出しっぱなしにしない
+    if(slotDelMode){   // 消した直後は「元に戻す」で 前の中身に戻せる。消した枠の保存日は出しっぱなしにしない
+      if(a[i]){ var gone=a[i]; a[i]=null; var okD=saveSlots(a); renderSlots(); showSlotInfo(-1, null);
+        if(okD) offerUndo({slot:i, prev:gone}); else flashSlot('saveFail'); }
+      return;
+    }
     if(slotOvMode || !a[i]){
       setOvMode(false);
-      a[i]={ c:b64(serializeBoard()), t:slotStamp() }; var okS=saveSlots(a); renderSlots(); flashMsg(okS?'sv_saved':'saveFail');   // 保存できなかったら「保存しました」は出さない
-      if(okS) showSlotInfo(i, a[i]);
+      var prev=a[i];
+      a[i]={ c:b64(serializeBoard()), t:slotStamp() }; var okS=saveSlots(a); renderSlots(); flashSlot(okS?'sv_saved':'saveFail');   // 保存できなかったら「保存しました」は出さない
+      if(okS){ dropSlotUndo(i); showSlotInfo(i, a[i]); if(prev) offerUndo({slot:i, prev:prev}); }   // 選びまちがえても 前の作品を戻せる
       return;
     }
     var o=unb64(a[i].c), snap=undoSnapshot();
-    if(o && applyBoard(o)){ saveWip(); flashMsg('sv_loaded'); showSlotInfo(i, a[i]); offerUndo(snap); } else flashMsg('sv_bad');
+    if(o && applyBoard(o)){ saveWip(); flashSlot('sv_loaded'); showSlotInfo(i, a[i]); offerUndo(snap); } else flashSlot('sv_bad');
   }
 
   // ---------- 「元に戻す」(全部消す・自動配置に戻す・枠/コードの読み込みの直後だけ・数秒) ----------
@@ -1431,8 +1585,14 @@
     var el=document.getElementById('undoBar'); if(el) el.style.display="";
     undoTimer=setTimeout(hideUndo, UNDO_MS);
   }
+  function dropSlotUndo(i){ if(undoSnap && undoSnap.slot===i) hideUndo(); }   // その枠を書きかえたら、古い「元に戻す」は使わせない
   function doUndo(){
     var s=undoSnap; if(!s) return;
+    if(s.slot!=null){   // 上書きした枠を 前の中身に戻す(盤面は さわらない)
+      var a=loadSlots(); a[s.slot]=s.prev;
+      if(saveSlots(a)){ hideUndo(); renderSlots(); showSlotInfo(s.slot, s.prev); flashSlot('sv_saved'); } else flashSlot('saveFail');
+      return;
+    }
     hideUndo();
     s.s=scaleName; s.m=material; s.f=flowMode;
     if(applyBoard(s)){ saveWip(); configureSliders(activeTargetKind()); }
@@ -1462,7 +1622,8 @@
       if(!started){ return; }
       var r=cv.getBoundingClientRect();
       var x=(e.clientX-r.left)*(W/r.width), y=(e.clientY-r.top)*(H/r.height); // 画面→論理座標
-      if(editMode){ hideUndo(); editPointerDown(x,y); } else { dropBall(x); }   // 盤面を触ったら「元に戻す」は引っこめる(あとの編集を消さない)
+      wakeSound();
+      if(editMode){ if(!(undoSnap && undoSnap.slot!=null)) hideUndo(); editPointerDown(x,y); } else { dropBall(x); }   // 盤面を触ったら「元に戻す」は引っこめる(あとの編集を消さない)
     });
     cv.addEventListener("pointermove", function(e){
       if(!started || !editMode || !dragging) return;
@@ -1489,8 +1650,14 @@
 
     seg("matSeg","data-mat", function(v){ material=v; });
     seg("scaleSeg","data-scale", function(v){ scaleName=v; repitchBoards(); });
-    toggleSeg("ambSeg","data-amb", function(k,on){ if(AMB[k]) AMB[k](on); });
-    document.getElementById("loopBtn").addEventListener("click", function(){ loopOn=!loopOn; this.classList.toggle("on",loopOn); scheduleLoop(); });
+    toggleSeg("ambSeg","data-amb", function(k,on){ if(on) wakeSound(); if(AMB[k]) AMB[k](on); });
+    seg("sleepSeg","data-min", function(v){ setSleep(parseFloat(v)||0); });
+    stopHidden=loadStopHidden(); showStopHidden();
+    document.getElementById("stopHiddenBtn").addEventListener("click", function(){ setStopHidden(!stopHidden); });
+    document.addEventListener("pointerdown", checkSleep, true);   // 遅れていた片づけは 次に触ったときにも
+    document.addEventListener("click", checkSleep, true);         // キーボードやスイッチで押した時は pointerdown が出ないので click でも(ボタンが動くより先に片づける)
+
+    document.getElementById("loopBtn").addEventListener("click", function(){ wakeSound(); loopOn=!loopOn; this.classList.toggle("on",loopOn); scheduleLoop(); });
     var bpmEl=document.getElementById("bpm");
     bpmEl.addEventListener("input", function(){ bpm=+this.value; document.getElementById("bpmVal").textContent=bpm; scheduleLoop(); });
     var volEl=document.getElementById("vol");
@@ -1526,7 +1693,9 @@
     });
     document.addEventListener("visibilitychange", function(){
       if(document.visibilityState==="hidden" && editMode) saveWip();
+      if(document.visibilityState==="hidden") onHidden();
       if(document.visibilityState==="visible") resumeAudio();
+      if(document.visibilityState==="visible"){ checkSleep(); showSleep(); }
     });
     window.addEventListener("pagehide", function(){ if(editMode) saveWip(); });
 
@@ -1534,6 +1703,7 @@
     var langSel=document.getElementById("otoLangSelect");
     if(langSel){ langSel.addEventListener("change", function(){
       if(editMode) configureSliders(activeTargetKind());
+      renderSlots(); showSleep();
       if(window.OtoRec && OtoRec.refreshLang) OtoRec.refreshLang();
     }); }
 

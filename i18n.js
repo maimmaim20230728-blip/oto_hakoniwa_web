@@ -298,6 +298,23 @@
   };
   for (var _l6 in COPYRECKEYS) { if (I18N[_l6]) { for (var _k6 in COPYRECKEYS[_l6]) { I18N[_l6][_k6] = COPYRECKEYS[_l6][_k6]; } } }
 
+  /* 止める時間・ほかのアプリに切り替えたら音を止める・保存の枠の読み上げ(2026-12-23)。全12言語。 */
+  var SLEEPKEYS = {
+    ja:{ sl_label:"止める時間", sl_none:"なし", sl15:"15分", sl30:"30分", sl60:"60分", sl_done:"時間になったので音を止めました", stop_hidden:"ほかのアプリに切り替えたら音を止める", sv_empty:"空き" },
+    en:{ sl_label:"Stop after", sl_none:"Off", sl15:"15 min", sl30:"30 min", sl60:"60 min", sl_done:"Time is up, so the sound stopped", stop_hidden:"Stop sound when you switch apps", sv_empty:"Empty" },
+    de:{ sl_label:"Stopp nach", sl_none:"Aus", sl15:"15 Min.", sl30:"30 Min.", sl60:"60 Min.", sl_done:"Die Zeit ist um, der Ton ist aus", stop_hidden:"Ton stoppen beim App-Wechsel", sv_empty:"Leer" },
+    fr:{ sl_label:"Arrêt après", sl_none:"Aucun", sl15:"15 min", sl30:"30 min", sl60:"60 min", sl_done:"C’est l’heure, le son est arrêté", stop_hidden:"Couper le son en changeant d’appli", sv_empty:"Vide" },
+    es:{ sl_label:"Parar en", sl_none:"No", sl15:"15 min", sl30:"30 min", sl60:"60 min", sl_done:"Llegó la hora y el sonido se detuvo", stop_hidden:"Parar el sonido al cambiar de app", sv_empty:"Vacío" },
+    it:{ sl_label:"Spegni tra", sl_none:"No", sl15:"15 min", sl30:"30 min", sl60:"60 min", sl_done:"Tempo scaduto, il suono si è fermato", stop_hidden:"Ferma il suono se cambi app", sv_empty:"Vuoto" },
+    pt:{ sl_label:"Parar em", sl_none:"Não", sl15:"15 min", sl30:"30 min", sl60:"60 min", sl_done:"Deu a hora e o som parou", stop_hidden:"Parar o som ao mudar de app", sv_empty:"Vazio" },
+    nl:{ sl_label:"Stoppen na", sl_none:"Uit", sl15:"15 min", sl30:"30 min", sl60:"60 min", sl_done:"De tijd is om, het geluid is gestopt", stop_hidden:"Geluid stoppen bij app wisselen", sv_empty:"Leeg" },
+    sv:{ sl_label:"Stäng av efter", sl_none:"Av", sl15:"15 min", sl30:"30 min", sl60:"60 min", sl_done:"Tiden är ute, ljudet har stängts av", stop_hidden:"Stoppa ljudet vid appbyte", sv_empty:"Tom" },
+    ko:{ sl_label:"끄는 시간", sl_none:"없음", sl15:"15분", sl30:"30분", sl60:"60분", sl_done:"시간이 되어 소리를 멈췄어요", stop_hidden:"다른 앱으로 바꾸면 소리 멈추기", sv_empty:"빈 칸" },
+    zh:{ sl_label:"停止时间", sl_none:"不停", sl15:"15分钟", sl30:"30分钟", sl60:"60分钟", sl_done:"时间到了，声音已停止", stop_hidden:"切换到其他应用时停止声音", sv_empty:"空" },
+    ar:{ sl_label:"وقت الإيقاف", sl_none:"بدون", sl15:"15 دقيقة", sl30:"30 دقيقة", sl60:"60 دقيقة", sl_done:"انتهى الوقت فتوقف الصوت", stop_hidden:"أوقف الصوت عند تبديل التطبيق", sv_empty:"فارغة" }
+  };
+  for (var _l7 in SLEEPKEYS) { if (I18N[_l7]) { for (var _k7 in SLEEPKEYS[_l7]) { I18N[_l7][_k7] = SLEEPKEYS[_l7][_k7]; } } }
+
   /* はじめての 遊びかた(2026-09-30・index.html の openGuide)。全12言語。
      g_heads / g_bodies は ページの配列(ja と同じ数)。本文の {play} などは openGuide が その言語の画面の文字に さしかえる(ボタン名が画面と かならず同じ)。
      さいごの ボタンは タイトルと同じ「▶ + start」(押すと 案内を とじて はじめる)。g_again は タイトルの「? 遊びかた」の文字 */
@@ -315,9 +332,9 @@
       g_bodies:[
         'このアプリは、上から落ちる球がペグや板に当たって音が鳴る、音の箱庭です。\n音はいつも音階にそろうので、どこに当たっても きれいに響きます。ヘッドフォンがおすすめです。\n言語は、上の「{lang}」でえらべます。',
         '「{play}」では、上の盤面をタップすると、そこから球が落ちて音が鳴ります。\n「{material}」で音色(「{m_glass}」「{m_piano}」など)を、「{scale}」で雰囲気(「{s_bright}」「{s_japan}」など)をえらべます。\n「{ambient}」の「{a_rain}」「{a_wave}」などを重ねることもできます。',
-        '「{dropBtn}」を押すと、球が自動で落ちつづけます。もう一度押すと止まります。\n「{speed}」で落とす速さを、「{volume}」で音の大きさを変えられます。',
+        '「{dropBtn}」を押すと、球が自動で落ちつづけます。もう一度押すと止まります。\n「{speed}」で落とす速さを、「{volume}」で音の大きさを変えられます。\n「{sl_label}」をえらぶと、時間がくると環境音と「{dropBtn}」がだんだん小さくなって止まります。「{stop_hidden}」を入れると、ほかのアプリに切り替えたときに音が止まります。',
         '「{edit}」に切りかえると、盤面に物を置けます。「{tool}」で「{peg}」「{poly}」「{star}」「{board}」をえらび、盤面をタップして置きます。\n置いた物はドラッグで動かし、スライダーで大きさや かたむきを変えます。「{erase}」で消せます。\n「{clearAll}」で全部消え、「{reset}」で はじめの並びに戻ります。',
-        '「{spout}」をタップで置くと、そこから球が落ちます(5つまで)。「{flow}」で落ちる順番をえらべます。\n「{sv_save}」のあいている枠を押すと、今の盤面を保存します。入っている枠を押すと読み込みます。\n「{sv_show}」で出るコードをのこしておくと、ほかの端末でも「{sv_import}」から読み込めます。',
+        '「{spout}」をタップで置くと、そこから球が落ちます(5つまで)。「{flow}」で落ちる順番をえらべます。\n「{sv_save}」のあいている枠を押すと、今の盤面を保存します。入っている枠を押すと読み込みます。\n「{sv_show}」で出るコードをのこしておくと、ほかの端末でも「{sv_import}」から読み込めます。\n「{sv_ow}」で入れ替えた直後は、「{undo}」で枠の前の中身に戻せます。',
         '「{recStart}」を押すと、鳴っている音を録音します。「{recStop}」で止めます。\n止めたあと、波の形の上で使う範囲をえらび、「{preview}」で聞いて、「{saveWav}」で保存します。\nつくった音の使い方(CC BY-SA 4.0)は、録音の欄の下に書いてあります。',
         'つくった盤面は、この端末の中だけに保存され、どこにも送られません。登録もいりません。\n「{backTitle}」でタイトルに戻れます。この遊びかたは、タイトルの「{g_again}」で いつでも もう一度 見られます。'
       ] },
@@ -334,9 +351,9 @@
       g_bodies:[
         'In this app, balls fall from the top, hit pegs and boards, and make sounds: a little garden of sound.\nThe notes always fit a musical scale, so wherever a ball hits, it sounds nice together. Headphones are recommended.\nChoose your language above, in "{lang}".',
         'In "{play}", tap the board at the top and a ball drops from there and makes a sound.\nChoose the tone with "{material}" ("{m_glass}", "{m_piano}" and more) and the mood with "{scale}" ("{s_bright}", "{s_japan}" and more).\nYou can also layer sounds from "{ambient}", such as "{a_rain}" or "{a_wave}".',
-        'Tap "{dropBtn}" and balls keep falling on their own. Tap it again to stop.\nChange how fast they drop with "{speed}" and how loud they are with "{volume}".',
+        'Tap "{dropBtn}" and balls keep falling on their own. Tap it again to stop.\nChange how fast they drop with "{speed}" and how loud they are with "{volume}".\nChoose "{sl_label}" and, when the time is up, the ambient sounds and "{dropBtn}" slowly fade out and stop. With "{stop_hidden}" on, the sound stops when you switch to another app.',
         'Switch to "{edit}" to place things on the board. Under "{tool}", choose "{peg}", "{poly}", "{star}" or "{board}", then tap the board to place it.\nDrag a placed item to move it, and use the sliders to change its size or tilt. Remove things with "{erase}".\n"{clearAll}" removes everything, and "{reset}" brings back the starting layout.',
-        'Tap to place a "{spout}" and balls fall from there (up to 5). Choose the order they fall in with "{flow}".\nTap an empty slot under "{sv_save}" to save the current board. Tap a filled slot to load it.\nKeep the code from "{sv_show}" and you can load it on another device with "{sv_import}".',
+        'Tap to place a "{spout}" and balls fall from there (up to 5). Choose the order they fall in with "{flow}".\nTap an empty slot under "{sv_save}" to save the current board. Tap a filled slot to load it.\nKeep the code from "{sv_show}" and you can load it on another device with "{sv_import}".\nRight after replacing a slot with "{sv_ow}", "{undo}" brings back what was in it.',
         'Tap "{recStart}" to record the sound that is playing. Tap "{recStop}" to stop.\nThen choose the part to use on the waveform, listen with "{preview}", and save with "{saveWav}".\nHow you may use the sounds you make (CC BY-SA 4.0) is written below the recording area.',
         'Your boards are stored only on this device and are never sent anywhere. No sign-up is needed.\n"{backTitle}" takes you back to the title. You can see this guide again at any time with "{g_again}" on the title screen.'
       ] },
@@ -353,9 +370,9 @@
       g_bodies:[
         'In dieser App fallen Kugeln von oben, treffen Pins und Bretter und erzeugen Töne: ein kleiner Klanggarten.\nDie Töne passen immer zu einer Tonleiter, deshalb klingt es überall schön zusammen. Kopfhörer werden empfohlen.\nDie Sprache wählst du oben bei „{lang}“.',
         'Tippst du bei „{play}“ auf das Spielfeld oben, fällt dort eine Kugel und erzeugt einen Ton.\nMit „{material}“ wählst du den Klang („{m_glass}“, „{m_piano}“ und mehr), mit „{scale}“ die Stimmung („{s_bright}“, „{s_japan}“ und mehr).\nUnter „{ambient}“ kannst du Klänge wie „{a_rain}“ oder „{a_wave}“ dazulegen.',
-        'Tippe auf „{dropBtn}“, dann fallen die Kugeln von selbst weiter. Noch einmal tippen hält sie an.\nMit „{speed}“ änderst du, wie schnell sie fallen, mit „{volume}“, wie laut sie klingen.',
+        'Tippe auf „{dropBtn}“, dann fallen die Kugeln von selbst weiter. Noch einmal tippen hält sie an.\nMit „{speed}“ änderst du, wie schnell sie fallen, mit „{volume}“, wie laut sie klingen.\nMit „{sl_label}“ werden die Umgebungsklänge und „{dropBtn}“ am Ende langsam leiser und stoppen. Ist „{stop_hidden}“ an, stoppt der Ton, wenn du zu einer anderen App wechselst.',
         'Wechsle zu „{edit}“, um Dinge auf das Spielfeld zu setzen. Wähle unter „{tool}“ „{peg}“, „{poly}“, „{star}“ oder „{board}“ und tippe dann auf das Spielfeld.\nGesetzte Teile verschiebst du durch Ziehen, mit den Reglern änderst du Größe und Neigung. Mit „{erase}“ entfernst du sie.\n„{clearAll}“ löscht alles, „{reset}“ stellt die Anfangsanordnung wieder her.',
-        'Setze durch Tippen einen „{spout}“, dann fallen die Kugeln dort heraus (bis zu 5). Unter „{flow}“ wählst du die Reihenfolge.\nTippe unter „{sv_save}“ auf einen leeren Platz, um das aktuelle Spielfeld zu speichern. Ein belegter Platz lädt es.\nBewahre den Code aus „{sv_show}“ auf, dann kannst du ihn auf einem anderen Gerät mit „{sv_import}“ laden.',
+        'Setze durch Tippen einen „{spout}“, dann fallen die Kugeln dort heraus (bis zu 5). Unter „{flow}“ wählst du die Reihenfolge.\nTippe unter „{sv_save}“ auf einen leeren Platz, um das aktuelle Spielfeld zu speichern. Ein belegter Platz lädt es.\nBewahre den Code aus „{sv_show}“ auf, dann kannst du ihn auf einem anderen Gerät mit „{sv_import}“ laden.\nDirekt nach „{sv_ow}“ holt „{undo}“ den früheren Inhalt des Platzes zurück.',
         'Tippe auf „{recStart}“, um die Töne aufzunehmen, die gerade erklingen. Mit „{recStop}“ hältst du an.\nDanach wählst du auf der Wellenform den Teil aus, hörst ihn mit „{preview}“ an und speicherst ihn mit „{saveWav}“.\nWie du die Klänge nutzen darfst (CC BY-SA 4.0), steht unter dem Aufnahmebereich.',
         'Deine Spielfelder bleiben nur auf diesem Gerät und werden nirgendwohin gesendet. Eine Anmeldung ist nicht nötig.\nMit „{backTitle}“ kommst du zum Titelbildschirm. Diese Anleitung siehst du dort jederzeit wieder mit „{g_again}“.'
       ] },
@@ -372,9 +389,9 @@
       g_bodies:[
         'Dans cette appli, des billes tombent d’en haut, touchent des picots et des planches et font des sons : un petit jardin sonore.\nLes notes suivent toujours une gamme, alors tout sonne bien ensemble, où que la bille touche. Un casque est recommandé.\nChoisissez la langue en haut, dans « {lang} ».',
         'En mode « {play} », touchez le plateau en haut : une bille tombe de là et fait un son.\nChoisissez le timbre avec « {material} » (« {m_glass} », « {m_piano} », etc.) et l’ambiance avec « {scale} » (« {s_bright} », « {s_japan} », etc.).\nVous pouvez aussi ajouter des sons de « {ambient} », comme « {a_rain} » ou « {a_wave} ».',
-        'Touchez « {dropBtn} » et les billes tombent toutes seules. Touchez encore pour arrêter.\nRéglez leur rythme avec « {speed} » et le niveau sonore avec « {volume} ».',
+        'Touchez « {dropBtn} » et les billes tombent toutes seules. Touchez encore pour arrêter.\nRéglez leur rythme avec « {speed} » et le niveau sonore avec « {volume} ».\nAvec « {sl_label} », les ambiances et « {dropBtn} » baissent peu à peu puis s’arrêtent quand le temps est écoulé. Si « {stop_hidden} » est activé, le son s’arrête quand vous passez à une autre appli.',
         'Passez en mode « {edit} » pour placer des éléments sur le plateau. Dans « {tool} », choisissez « {peg} », « {poly} », « {star} » ou « {board} », puis touchez le plateau.\nFaites glisser un élément pour le déplacer, et réglez sa taille ou son inclinaison avec les curseurs. « {erase} » permet d’en retirer.\n« {clearAll} » retire tout, et « {reset} » remet la disposition de départ.',
-        'Touchez pour placer une « {spout} » : les billes tombent de là (5 au maximum). Choisissez l’ordre avec « {flow} ».\nDans « {sv_save} », touchez un emplacement vide pour enregistrer le plateau. Un emplacement rempli le recharge.\nGardez le code de « {sv_show} » : vous pourrez le charger sur un autre appareil avec « {sv_import} ».',
+        'Touchez pour placer une « {spout} » : les billes tombent de là (5 au maximum). Choisissez l’ordre avec « {flow} ».\nDans « {sv_save} », touchez un emplacement vide pour enregistrer le plateau. Un emplacement rempli le recharge.\nGardez le code de « {sv_show} » : vous pourrez le charger sur un autre appareil avec « {sv_import} ».\nJuste après « {sv_ow} », « {undo} » remet l’ancien contenu de l’emplacement.',
         'Touchez « {recStart} » pour enregistrer le son en cours. Touchez « {recStop} » pour arrêter.\nEnsuite, choisissez la partie à garder sur la forme d’onde, écoutez-la avec « {preview} » et sauvegardez-la avec « {saveWav} ».\nLes conditions d’utilisation des sons créés (CC BY-SA 4.0) sont écrites sous la zone d’enregistrement.',
         'Vos plateaux restent uniquement sur cet appareil et ne sont jamais envoyés. Aucune inscription n’est nécessaire.\n« {backTitle} » ramène à l’écran titre. Vous pouvez y revoir ce guide à tout moment avec « {g_again} ».'
       ] },
@@ -391,9 +408,9 @@
       g_bodies:[
         'En esta app, unas bolas caen desde arriba, chocan con clavijas y tablas y suenan: un pequeño jardín de sonidos.\nLas notas siempre encajan en una escala, así que suena bien toque donde toque. Se recomiendan auriculares.\nElige el idioma arriba, en "{lang}".',
         'En "{play}", toca el tablero de arriba y caerá una bola desde ahí que suena.\nElige el timbre con "{material}" ("{m_glass}", "{m_piano}", etc.) y el ambiente con "{scale}" ("{s_bright}", "{s_japan}", etc.).\nTambién puedes sumar sonidos de "{ambient}", como "{a_rain}" u "{a_wave}".',
-        'Toca "{dropBtn}" y las bolas siguen cayendo solas. Tócalo otra vez para parar.\nCambia lo rápido que caen con "{speed}" y lo fuerte que suenan con "{volume}".',
+        'Toca "{dropBtn}" y las bolas siguen cayendo solas. Tócalo otra vez para parar.\nCambia lo rápido que caen con "{speed}" y lo fuerte que suenan con "{volume}".\nCon "{sl_label}", al llegar la hora los sonidos ambientales y "{dropBtn}" bajan poco a poco y se detienen. Si activas "{stop_hidden}", el sonido se detiene al pasar a otra app.',
         'Cambia a "{edit}" para poner cosas en el tablero. En "{tool}" elige "{peg}", "{poly}", "{star}" o "{board}" y toca el tablero para colocarlo.\nArrastra lo que pusiste para moverlo y usa los deslizadores para su tamaño o inclinación. Quítalo con "{erase}".\n"{clearAll}" lo quita todo y "{reset}" vuelve a la disposición inicial.',
-        'Toca para poner una "{spout}" y las bolas caerán desde ahí (hasta 5). Elige el orden con "{flow}".\nEn "{sv_save}", toca un espacio vacío para guardar el tablero actual. Un espacio lleno lo carga.\nGuarda el código de "{sv_show}" y podrás cargarlo en otro dispositivo con "{sv_import}".',
+        'Toca para poner una "{spout}" y las bolas caerán desde ahí (hasta 5). Elige el orden con "{flow}".\nEn "{sv_save}", toca un espacio vacío para guardar el tablero actual. Un espacio lleno lo carga.\nGuarda el código de "{sv_show}" y podrás cargarlo en otro dispositivo con "{sv_import}".\nJusto después de "{sv_ow}", "{undo}" recupera lo que había en el espacio.',
         'Toca "{recStart}" para grabar lo que está sonando. Toca "{recStop}" para parar.\nLuego elige la parte que quieres en la forma de onda, escúchala con "{preview}" y guárdala con "{saveWav}".\nCómo puedes usar los sonidos que creas (CC BY-SA 4.0) está escrito debajo de la zona de grabación.',
         'Tus tableros se guardan solo en este dispositivo y nunca se envían a ningún sitio. No hace falta registrarse.\n"{backTitle}" te lleva a la pantalla de título. Allí puedes ver esta guía otra vez cuando quieras con "{g_again}".'
       ] },
@@ -410,9 +427,9 @@
       g_bodies:[
         'In questa app delle palline cadono dall’alto, colpiscono pioli e barre e fanno suoni: un piccolo giardino di suoni.\nLe note seguono sempre una scala, quindi suona bene insieme ovunque la pallina colpisca. Sono consigliate le cuffie.\nScegli la lingua in alto, in «{lang}».',
         'In «{play}», tocca il tavolo in alto: da lì cade una pallina che suona.\nScegli il timbro con «{material}» («{m_glass}», «{m_piano}» e altri) e l’atmosfera con «{scale}» («{s_bright}», «{s_japan}» e altre).\nPuoi anche aggiungere suoni da «{ambient}», come «{a_rain}» o «{a_wave}».',
-        'Tocca «{dropBtn}» e le palline continuano a cadere da sole. Toccalo di nuovo per fermarle.\nCambia quanto spesso cadono con «{speed}» e quanto forte suonano con «{volume}».',
+        'Tocca «{dropBtn}» e le palline continuano a cadere da sole. Toccalo di nuovo per fermarle.\nCambia quanto spesso cadono con «{speed}» e quanto forte suonano con «{volume}».\nCon «{sl_label}», allo scadere del tempo i suoni ambientali e «{dropBtn}» si abbassano piano piano e si fermano. Con «{stop_hidden}» attivo, il suono si ferma quando passi a un’altra app.',
         'Passa a «{edit}» per mettere oggetti sul tavolo. In «{tool}» scegli «{peg}», «{poly}», «{star}» o «{board}», poi tocca il tavolo per posizionarlo.\nTrascina un oggetto per spostarlo e usa i cursori per dimensione e inclinazione. Toglilo con «{erase}».\n«{clearAll}» toglie tutto e «{reset}» riporta la disposizione iniziale.',
-        'Tocca per mettere una «{spout}»: le palline cadranno da lì (fino a 5). Scegli l’ordine con «{flow}».\nIn «{sv_save}», tocca uno spazio vuoto per salvare il tavolo attuale. Uno spazio pieno lo carica.\nConserva il codice di «{sv_show}» e potrai caricarlo su un altro dispositivo con «{sv_import}».',
+        'Tocca per mettere una «{spout}»: le palline cadranno da lì (fino a 5). Scegli l’ordine con «{flow}».\nIn «{sv_save}», tocca uno spazio vuoto per salvare il tavolo attuale. Uno spazio pieno lo carica.\nConserva il codice di «{sv_show}» e potrai caricarlo su un altro dispositivo con «{sv_import}».\nSubito dopo «{sv_ow}», «{undo}» ripristina il contenuto precedente dello spazio.',
         'Tocca «{recStart}» per registrare ciò che sta suonando. Tocca «{recStop}» per fermare.\nPoi scegli la parte da tenere sulla forma d’onda, ascoltala con «{preview}» e salvala con «{saveWav}».\nCome puoi usare i suoni che crei (CC BY-SA 4.0) è scritto sotto l’area di registrazione.',
         'I tuoi tavoli restano solo su questo dispositivo e non vengono mai inviati. Non serve registrarsi.\n«{backTitle}» riporta alla schermata del titolo. Lì puoi rivedere questa guida quando vuoi con «{g_again}».'
       ] },
@@ -429,9 +446,9 @@
       g_bodies:[
         'Neste app, bolas caem de cima, batem em pinos e placas e fazem sons: um pequeno jardim de sons.\nAs notas sempre seguem uma escala, então tudo soa bem junto, onde quer que a bola bata. Fones de ouvido são recomendados.\nEscolha o idioma acima, em "{lang}".',
         'Em "{play}", toque no tabuleiro em cima e uma bola cai dali fazendo som.\nEscolha o timbre em "{material}" ("{m_glass}", "{m_piano}" e outros) e o clima em "{scale}" ("{s_bright}", "{s_japan}" e outras).\nVocê também pode somar sons de "{ambient}", como "{a_rain}" ou "{a_wave}".',
-        'Toque em "{dropBtn}" e as bolas continuam caindo sozinhas. Toque de novo para parar.\nMude a rapidez da queda em "{speed}" e o volume do som em "{volume}".',
+        'Toque em "{dropBtn}" e as bolas continuam caindo sozinhas. Toque de novo para parar.\nMude a rapidez da queda em "{speed}" e o volume do som em "{volume}".\nCom "{sl_label}", quando der a hora os sons ambientes e "{dropBtn}" vão baixando devagar e param. Com "{stop_hidden}" ligado, o som para quando você muda para outro app.',
         'Mude para "{edit}" para colocar peças no tabuleiro. Em "{tool}", escolha "{peg}", "{poly}", "{star}" ou "{board}" e toque no tabuleiro para colocar.\nArraste uma peça para movê-la e use os controles deslizantes para o tamanho ou a inclinação. Tire peças com "{erase}".\n"{clearAll}" tira tudo e "{reset}" traz de volta o arranjo inicial.',
-        'Toque para colocar uma "{spout}" e as bolas cairão dali (até 5). Escolha a ordem em "{flow}".\nEm "{sv_save}", toque num espaço vazio para salvar o tabuleiro atual. Um espaço cheio carrega o tabuleiro.\nGuarde o código de "{sv_show}" e você poderá carregá-lo em outro aparelho com "{sv_import}".',
+        'Toque para colocar uma "{spout}" e as bolas cairão dali (até 5). Escolha a ordem em "{flow}".\nEm "{sv_save}", toque num espaço vazio para salvar o tabuleiro atual. Um espaço cheio carrega o tabuleiro.\nGuarde o código de "{sv_show}" e você poderá carregá-lo em outro aparelho com "{sv_import}".\nLogo depois de "{sv_ow}", "{undo}" traz de volta o que havia no espaço.',
         'Toque em "{recStart}" para gravar o som que está tocando. Toque em "{recStop}" para parar.\nDepois escolha a parte que quer na forma de onda, ouça com "{preview}" e salve com "{saveWav}".\nComo você pode usar os sons que cria (CC BY-SA 4.0) está escrito abaixo da área de gravação.',
         'Seus tabuleiros ficam só neste aparelho e nunca são enviados. Não precisa de cadastro.\n"{backTitle}" leva você à tela de título. Lá você pode ver este guia de novo quando quiser em "{g_again}".'
       ] },
@@ -448,9 +465,9 @@
       g_bodies:[
         'In deze app vallen ballen van boven, raken pennen en planken en maken geluid: een kleine geluidstuin.\nDe tonen passen altijd in een toonladder, dus waar een bal ook raakt, het klinkt mooi samen. Een koptelefoon is aan te raden.\nKies de taal bovenaan bij "{lang}".',
         'Tik bij "{play}" op het bord bovenaan: daar valt een bal die geluid maakt.\nKies de klank met "{material}" ("{m_glass}", "{m_piano}" en meer) en de sfeer met "{scale}" ("{s_bright}", "{s_japan}" en meer).\nJe kunt ook geluiden uit "{ambient}" toevoegen, zoals "{a_rain}" of "{a_wave}".',
-        'Tik op "{dropBtn}" en de ballen blijven vanzelf vallen. Tik nog eens om te stoppen.\nMet "{speed}" verander je hoe snel ze vallen, met "{volume}" hoe hard ze klinken.',
+        'Tik op "{dropBtn}" en de ballen blijven vanzelf vallen. Tik nog eens om te stoppen.\nMet "{speed}" verander je hoe snel ze vallen, met "{volume}" hoe hard ze klinken.\nMet "{sl_label}" worden de omgevingsgeluiden en "{dropBtn}" op het eind langzaam zachter en stoppen ze. Staat "{stop_hidden}" aan, dan stopt het geluid als je naar een andere app gaat.',
         'Schakel naar "{edit}" om dingen op het bord te zetten. Kies bij "{tool}" "{peg}", "{poly}", "{star}" of "{board}" en tik op het bord om te plaatsen.\nSleep iets om het te verplaatsen en gebruik de schuiven voor grootte of helling. Met "{erase}" haal je het weg.\n"{clearAll}" haalt alles weg en "{reset}" zet de beginopstelling terug.',
-        'Tik om een "{spout}" te plaatsen: daar vallen de ballen uit (tot 5). Kies de volgorde bij "{flow}".\nTik bij "{sv_save}" op een leeg vak om het huidige bord op te slaan. Een gevuld vak laadt het.\nBewaar de code van "{sv_show}", dan kun je hem op een ander apparaat laden met "{sv_import}".',
+        'Tik om een "{spout}" te plaatsen: daar vallen de ballen uit (tot 5). Kies de volgorde bij "{flow}".\nTik bij "{sv_save}" op een leeg vak om het huidige bord op te slaan. Een gevuld vak laadt het.\nBewaar de code van "{sv_show}", dan kun je hem op een ander apparaat laden met "{sv_import}".\nVlak na "{sv_ow}" zet "{undo}" de vorige inhoud van het vak terug.',
         'Tik op "{recStart}" om op te nemen wat er klinkt. Tik op "{recStop}" om te stoppen.\nKies daarna op de golfvorm het stuk dat je wilt, luister met "{preview}" en sla op met "{saveWav}".\nHoe je de geluiden die je maakt mag gebruiken (CC BY-SA 4.0), staat onder het opnamevak.',
         'Je borden blijven alleen op dit apparaat en worden nergens naartoe gestuurd. Aanmelden is niet nodig.\nMet "{backTitle}" ga je terug naar het titelscherm. Daar kun je deze uitleg altijd opnieuw bekijken met "{g_again}".'
       ] },
@@ -467,9 +484,9 @@
       g_bodies:[
         'I den här appen faller bollar uppifrån, träffar pinnar och plattor och gör ljud: en liten ljudträdgård.\nTonerna följer alltid en skala, så var bollen än träffar låter det fint tillsammans. Hörlurar rekommenderas.\nVälj språk högst upp, i "{lang}".',
         'I "{play}" trycker du på brädan högst upp, så faller en boll därifrån och gör ljud.\nVälj klang med "{material}" ("{m_glass}", "{m_piano}" med flera) och stämning med "{scale}" ("{s_bright}", "{s_japan}" med flera).\nDu kan också lägga till ljud från "{ambient}", till exempel "{a_rain}" eller "{a_wave}".',
-        'Tryck på "{dropBtn}" så fortsätter bollarna att falla av sig själva. Tryck igen för att stoppa.\nÄndra hur fort de faller med "{speed}" och hur starkt de låter med "{volume}".',
+        'Tryck på "{dropBtn}" så fortsätter bollarna att falla av sig själva. Tryck igen för att stoppa.\nÄndra hur fort de faller med "{speed}" och hur starkt de låter med "{volume}".\nMed "{sl_label}" tonas omgivningsljuden och "{dropBtn}" långsamt ner och stoppas när tiden är ute. Är "{stop_hidden}" på stoppas ljudet när du byter till en annan app.',
         'Byt till "{edit}" för att placera saker på brädan. Välj "{peg}", "{poly}", "{star}" eller "{board}" under "{tool}" och tryck på brädan för att placera.\nDra en sak för att flytta den och använd reglagen för storlek eller lutning. Ta bort saker med "{erase}".\n"{clearAll}" tar bort allt och "{reset}" tar tillbaka startuppställningen.',
-        'Tryck för att placera ett "{spout}", så faller bollarna därifrån (upp till 5). Välj ordningen med "{flow}".\nTryck på en tom plats under "{sv_save}" för att spara brädan. En fylld plats läser in den.\nSpara koden från "{sv_show}", så kan du läsa in den på en annan enhet med "{sv_import}".',
+        'Tryck för att placera ett "{spout}", så faller bollarna därifrån (upp till 5). Välj ordningen med "{flow}".\nTryck på en tom plats under "{sv_save}" för att spara brädan. En fylld plats läser in den.\nSpara koden från "{sv_show}", så kan du läsa in den på en annan enhet med "{sv_import}".\nDirekt efter "{sv_ow}" tar "{undo}" tillbaka det som fanns på platsen.',
         'Tryck på "{recStart}" för att spela in det som låter. Tryck på "{recStop}" för att stoppa.\nVälj sedan delen du vill ha på vågformen, lyssna med "{preview}" och spara med "{saveWav}".\nHur du får använda ljuden du gör (CC BY-SA 4.0) står under inspelningsområdet.',
         'Dina brädor sparas bara på den här enheten och skickas aldrig någonstans. Ingen registrering behövs.\n"{backTitle}" tar dig tillbaka till titelskärmen. Där kan du se den här guiden igen när som helst med "{g_again}".'
       ] },
@@ -486,9 +503,9 @@
       g_bodies:[
         '이 앱은 위에서 떨어지는 공이 페그나 판에 부딪혀 소리가 나는, 작은 소리 정원이에요.\n음은 항상 음계에 맞춰지기 때문에 어디에 부딪혀도 예쁘게 울려요. 헤드폰을 권장해요.\n언어는 위의 "{lang}"에서 고를 수 있어요.',
         '"{play}"에서 위쪽 판을 누르면 거기서 공이 떨어지며 소리가 나요.\n"{material}"로 음색("{m_glass}", "{m_piano}" 등)을, "{scale}"로 분위기("{s_bright}", "{s_japan}" 등)를 고를 수 있어요.\n"{ambient}"의 "{a_rain}", "{a_wave}" 같은 소리를 겹칠 수도 있어요.',
-        '"{dropBtn}"를 누르면 공이 자동으로 계속 떨어져요. 한 번 더 누르면 멈춰요.\n"{speed}"로 떨어지는 빠르기를, "{volume}"으로 소리 크기를 바꿀 수 있어요.',
+        '"{dropBtn}"를 누르면 공이 자동으로 계속 떨어져요. 한 번 더 누르면 멈춰요.\n"{speed}"로 떨어지는 빠르기를, "{volume}"으로 소리 크기를 바꿀 수 있어요.\n"{sl_label}"을 고르면 시간이 되었을 때 환경음과 "{dropBtn}"가 점점 작아지며 멈춰요. "{stop_hidden}"를 켜면 다른 앱으로 바꿨을 때 소리가 멈춰요.',
         '"{edit}"로 바꾸면 판 위에 물건을 놓을 수 있어요. "{tool}"에서 "{peg}", "{poly}", "{star}", "{board}" 중에서 고르고 판을 눌러 놓아요.\n놓은 것은 끌어서 옮기고, 슬라이더로 크기나 기울기를 바꿔요. "{erase}"로 지울 수 있어요.\n"{clearAll}"로 모두 지우고, "{reset}"를 누르면 처음 배치로 돌아가요.',
-        '"{spout}"을 눌러 놓으면 거기서 공이 떨어져요(최대 5개). "{flow}"에서 떨어지는 순서를 고를 수 있어요.\n"{sv_save}"의 빈 칸을 누르면 지금 판을 저장해요. 채워진 칸을 누르면 불러와요.\n"{sv_show}"로 나오는 코드를 남겨 두면, 다른 기기에서 "{sv_import}"로 불러올 수 있어요.',
+        '"{spout}"을 눌러 놓으면 거기서 공이 떨어져요(최대 5개). "{flow}"에서 떨어지는 순서를 고를 수 있어요.\n"{sv_save}"의 빈 칸을 누르면 지금 판을 저장해요. 채워진 칸을 누르면 불러와요.\n"{sv_show}"로 나오는 코드를 남겨 두면, 다른 기기에서 "{sv_import}"로 불러올 수 있어요.\n"{sv_ow}"로 바꾼 직후에는 "{undo}"로 그 칸의 이전 내용을 되살릴 수 있어요.',
         '"{recStart}"를 누르면 울리고 있는 소리를 녹음해요. "{recStop}"로 멈춰요.\n멈춘 뒤 파형 위에서 쓸 부분을 고르고, "{preview}"로 듣고, "{saveWav}"으로 저장해요.\n만든 소리의 사용 방법(CC BY-SA 4.0)은 녹음 칸 아래에 적혀 있어요.',
         '만든 판은 이 기기 안에만 저장되고 어디에도 보내지지 않아요. 가입도 필요 없어요.\n"{backTitle}"를 누르면 타이틀로 돌아가요. 이 안내는 타이틀의 "{g_again}"에서 언제든 다시 볼 수 있어요.'
       ] },
@@ -505,9 +522,9 @@
       g_bodies:[
         '在这个应用里，球从上方落下，碰到圆钉和挡板就会发出声音，就像一个小小的声音庭院。\n音符总是落在音阶上，所以无论碰到哪里，声音都很和谐。建议佩戴耳机。\n可以在上方的“{lang}”中选择语言。',
         '在“{play}”模式下点按上方的盘面，球就会从那里落下并发出声音。\n用“{material}”选择音色（“{m_glass}”“{m_piano}”等），用“{scale}”选择氛围（“{s_bright}”“{s_japan}”等）。\n还可以叠加“{ambient}”里的“{a_rain}”“{a_wave}”等声音。',
-        '点“{dropBtn}”，球会自动不断落下。再点一次就会停止。\n用“{speed}”调整落下的快慢，用“{volume}”调整声音大小。',
+        '点“{dropBtn}”，球会自动不断落下。再点一次就会停止。\n用“{speed}”调整落下的快慢，用“{volume}”调整声音大小。\n选择“{sl_label}”后，到时间时环境音和“{dropBtn}”会慢慢变小并停止。打开“{stop_hidden}”后，切换到其他应用时声音会停止。',
         '切换到“{edit}”，就可以在盘面上摆放东西。在“{tool}”中选择“{peg}”“{poly}”“{star}”或“{board}”，再点按盘面放置。\n拖动已放置的东西可以移动，用滑块调整大小和倾斜。用“{erase}”可以删除。\n“{clearAll}”会全部删除，“{reset}”会回到最初的布局。',
-        '点按放置“{spout}”，球就会从那里落下（最多5个）。在“{flow}”中选择落下的顺序。\n点“{sv_save}”里的空格子，就会保存当前盘面。点已有内容的格子则会读取。\n保存好“{sv_show}”显示的代码，就能在其他设备上用“{sv_import}”读取。',
+        '点按放置“{spout}”，球就会从那里落下（最多5个）。在“{flow}”中选择落下的顺序。\n点“{sv_save}”里的空格子，就会保存当前盘面。点已有内容的格子则会读取。\n保存好“{sv_show}”显示的代码，就能在其他设备上用“{sv_import}”读取。\n刚用“{sv_ow}”替换之后，点“{undo}”可以找回格子里原来的内容。',
         '点“{recStart}”，就会录下正在播放的声音。点“{recStop}”停止。\n停止后在波形上选择要用的部分，用“{preview}”试听，再用“{saveWav}”保存。\n制作的声音如何使用（CC BY-SA 4.0），写在录音区域的下方。',
         '你搭建的盘面只保存在本设备中，不会发送到任何地方。也不需要注册。\n点“{backTitle}”回到标题画面。本说明随时可以在标题画面点“{g_again}”再次查看。'
       ] },
@@ -524,9 +541,9 @@
       g_bodies:[
         'في هذا التطبيق تسقط كرات من الأعلى، فتصطدم بالأوتاد والألواح وتُصدر أصواتاً: حديقة صغيرة من الأصوات.\nالنغمات تتبع دائماً سلّماً موسيقياً، لذلك يبدو الصوت متناغماً أينما اصطدمت الكرة. يُنصح بسماعات الرأس.\nاختر اللغة في الأعلى من «{lang}».',
         'في «{play}» المس اللوح في الأعلى، فتسقط كرة من هناك وتُصدر صوتاً.\nاختر النغمة من «{material}» («{m_glass}» و«{m_piano}» وغيرها) والجو من «{scale}» («{s_bright}» و«{s_japan}» وغيرها).\nويمكنك أيضاً إضافة أصوات من «{ambient}» مثل «{a_rain}» أو «{a_wave}».',
-        'المس «{dropBtn}» فتستمر الكرات في السقوط وحدها. المسه مرة أخرى للإيقاف.\nغيّر سرعة سقوطها من «{speed}» وارتفاع صوتها من «{volume}».',
+        'المس «{dropBtn}» فتستمر الكرات في السقوط وحدها. المسه مرة أخرى للإيقاف.\nغيّر سرعة سقوطها من «{speed}» وارتفاع صوتها من «{volume}».\nعند اختيار «{sl_label}» تخفت الأصوات المحيطة و«{dropBtn}» شيئاً فشيئاً ثم تتوقف حين ينتهي الوقت. وإذا فعّلت «{stop_hidden}» يتوقف الصوت عند الانتقال إلى تطبيق آخر.',
         'انتقل إلى «{edit}» لتضع أشياء على اللوح. اختر من «{tool}» «{peg}» أو «{poly}» أو «{star}» أو «{board}»، ثم المس اللوح لوضعها.\nاسحب الشيء لتحريكه، واستخدم أشرطة التمرير لحجمه أو ميله. أزِله بـ«{erase}».\n«{clearAll}» يزيل كل شيء، و«{reset}» يعيد الترتيب الأول.',
-        'المس لتضع «{spout}» فتسقط الكرات منها (حتى 5). اختر ترتيب السقوط من «{flow}».\nفي «{sv_save}» المس خانة فارغة لحفظ اللوح الحالي. والخانة الممتلئة تحمّله.\nاحتفظ بالرمز من «{sv_show}» لتحمّله على جهاز آخر من «{sv_import}».',
+        'المس لتضع «{spout}» فتسقط الكرات منها (حتى 5). اختر ترتيب السقوط من «{flow}».\nفي «{sv_save}» المس خانة فارغة لحفظ اللوح الحالي. والخانة الممتلئة تحمّله.\nاحتفظ بالرمز من «{sv_show}» لتحمّله على جهاز آخر من «{sv_import}».\nبعد «{sv_ow}» مباشرة، يعيد «{undo}» المحتوى السابق للخانة.',
         'المس «{recStart}» لتسجيل الصوت الذي يعمل الآن. المس «{recStop}» للإيقاف.\nبعدها اختر الجزء الذي تريده على شكل الموجة، واستمع إليه بـ«{preview}»، واحفظه بـ«{saveWav}».\nطريقة استخدام الأصوات التي تصنعها (CC BY-SA 4.0) مكتوبة أسفل منطقة التسجيل.',
         'ألواحك تبقى على هذا الجهاز فقط ولا تُرسل إلى أي مكان. لا يلزم أي حساب.\n«{backTitle}» يعيدك إلى شاشة العنوان. ومن هناك يمكنك رؤية هذا الدليل مرة أخرى في أي وقت من «{g_again}».'
       ] }
